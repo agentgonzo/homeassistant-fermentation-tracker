@@ -917,6 +917,8 @@ export class FermentationTrackerCard extends LitElement {
         show: true,
         show_states: true,
         colorize_states: true,
+        // The colourised values already match their lines; no dot before each name.
+        show_dots: false,
         position: "top",
         states_align: "center",
         mode: "compact",
