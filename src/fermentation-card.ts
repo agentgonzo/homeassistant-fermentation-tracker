@@ -897,10 +897,32 @@ export class FermentationTrackerCard extends LitElement {
       });
     }
 
+    return this._apexCardConfig(yaxis, series);
+  }
+
+  // Options shared by both embedded apexcharts-card charts. Targets apexcharts-card v3+:
+  // v2 rejects `show.background` as an unknown option.
+  private _apexCardConfig(
+    yaxis: Record<string, unknown>[],
+    series: Record<string, unknown>[]
+  ): Record<string, unknown> {
     return {
       type: "custom:apexcharts-card",
       graph_span: `${this._resolvedRangeHours}h`,
-      header: { show: false },
+      // v3's default look, matching HA's own charts. Pinned so a future default can't change it under us.
+      layout: "modern",
+      // The header labels each series with its colour and current value, in place of a legend
+      // (the modern layout hides the legend whenever the header shows states).
+      header: {
+        show: true,
+        show_states: true,
+        colorize_states: true,
+        position: "top",
+        states_align: "center",
+        mode: "compact",
+      },
+      // Drop apexcharts-card's own background, border and shadow so it sits flush inside our card.
+      show: { background: false },
       yaxis,
       series,
     };
@@ -940,13 +962,7 @@ export class FermentationTrackerCard extends LitElement {
       });
     }
 
-    return {
-      type: "custom:apexcharts-card",
-      graph_span: `${this._resolvedRangeHours}h`,
-      header: { show: false },
-      yaxis,
-      series,
-    };
+    return this._apexCardConfig(yaxis, series);
   }
 
   private async _createDeviceInfoCard(entities: string[], key: string): Promise<void> {
@@ -1242,7 +1258,7 @@ export class FermentationTrackerCard extends LitElement {
                     rel="noopener"
                     >apexcharts-card</a
                   >
-                  via HACS or switch chart style back to default.
+                  (v3 or later) via HACS or switch chart style back to default.
                 </div>`
               : html`
                   ${this._historyCard

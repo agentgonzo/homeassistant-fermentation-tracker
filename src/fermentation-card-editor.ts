@@ -150,7 +150,7 @@ export class FermentationCardEditor extends LitElement {
               mode: "dropdown",
               options: [
                 { value: "default", label: "Default (HA history graph)" },
-                { value: "apex", label: "ApexCharts (dual axis, requires apexcharts-card)" },
+                { value: "apex", label: "ApexCharts (dual axis, requires apexcharts-card v3+)" },
               ],
             },
           },
